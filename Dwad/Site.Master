@@ -1,0 +1,163 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Dwad.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - My ASP.NET Application</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
+                <%--Framework Scripts--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+                <%--Site Scripts--%>
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark shadow-sm mb-0">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" runat="server" href="~/">
+                    <i class="bi bi-film me-2"></i>Kumari Cinemas
+                </a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-end">
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse shadow-sm">
+                    <div class="position-sticky pt-4">
+                        <ul class="nav flex-column">
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/Dashboard">
+                                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/user">
+                                    <i class="bi bi-people me-2"></i> Users
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/Movie">
+                                    <i class="bi bi-play-circle me-2"></i> Movies
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/Hall">
+                                    <i class="bi bi-door-open me-2"></i> Halls
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/Theater">
+                                    <i class="bi bi-building me-2"></i> Theaters
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/Show">
+                                    <i class="bi bi-calendar-event me-2"></i> Shows
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/Ticket">
+                                    <i class="bi bi-ticket-perforated me-2"></i> Tickets
+                                </a>
+                            </li>
+                        </ul>
+                        <hr />
+                        <p class="px-3 text-muted small text-uppercase fw-semibold" style="font-size:0.7rem; letter-spacing:0.08em;">Reports</p>
+                        <ul class="nav flex-column mb-2">
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/UserTicket">
+                                    <i class="bi bi-person-lines-fill me-2"></i> User Tickets
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/TheaterCityHall Movie">
+                                    <i class="bi bi-camera-reels me-2"></i> Theater Schedule
+                                </a>
+                            </li>
+                            <li class="nav-item mb-2">
+                                <a class="nav-link d-flex align-items-center" runat="server" href="~/MovieTheaterCityHallOccupancyPerformer">
+                                    <i class="bi bi-bar-chart-fill me-2"></i> Occupancy Report
+                                </a>
+                            </li>
+                        </ul>
+                        <hr />
+                    </div>
+                </nav>
+
+                <!-- Main Content -->
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 pt-4">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                    <footer class="mt-5 pt-3 border-top text-muted">
+                        <p>&copy; <%: DateTime.Now.Year %> - Kumari Cinemas Management System</p>
+                    </footer>
+                </main>
+            </div>
+        </div>
+
+        <!-- Custom Sidebar Styles -->
+        <style>
+            #sidebar {
+                min-height: calc(100vh - 56px);
+                background-color: #f8f9fa;
+                border-right: 1px solid #dee2e6;
+                transition: all 0.3s;
+            }
+            #sidebar .nav-link {
+                color: #333;
+                padding: 0.8rem 1rem;
+                border-radius: 5px;
+                margin: 0 0.5rem;
+                font-weight: 500;
+            }
+            #sidebar .nav-link:hover {
+                background-color: #e9ecef;
+                color: #0d6efd;
+            }
+            #sidebar .nav-link i {
+                font-size: 1.1rem;
+                width: 25px;
+            }
+            .navbar-brand { font-size: 1.4rem; letter-spacing: -0.5px; }
+            main { background-color: #fff; }
+        </style>
+        <!-- Bootstrap Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+</body>
+</html>
